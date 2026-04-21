@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Aryan Sharma — General Physician</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;
+  --bg2:#f7f9fc;
+  --bg3:#eef2f7;
+  --blue:#1a5fa8;
+  --blue-light:#e8f0fb;
+  --blue-mid:rgba(26,95,168,0.15);
+  --teal:#0e8a7a;
+  --teal-light:#e6f4f2;
+  --text:#0d1b2a;
+  --mid:#4a5568;
+  --faint:#8a95a3;
+  --border:#e2e8f0;
+  --border2:#edf2f7;
+  --white:#ffffff;
+  --r:14px;
+  --rs:8px;
+  --shadow:0 4px 24px rgba(26,95,168,0.08);
+  --shadow-lg:0 12px 48px rgba(26,95,168,0.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:0 56px;height:68px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(255,255,255,0.95);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border2);
+  box-shadow:0 2px 12px rgba(0,0,0,0.04);
+}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo-icon{
+  width:36px;height:36px;border-radius:10px;
+  background:var(--blue);
+  display:flex;align-items:center;justify-content:center;
+}
+.logo-icon svg{width:20px;height:20px;}
+.logo-text{font-family:'Libre Baskerville',serif;font-size:17px;font-weight:700;color:var(--text);}
+.logo-text span{color:var(--blue);}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{color:var(--mid);text-decoration:none;font-size:14px;font-weight:400;transition:color .2s;}
+.nav-links a:hover{color:var(--blue);}
+.nav-cta{
+  background:var(--blue);color:white;
+  font-size:13.5px;font-weight:500;
+  padding:10px 22px;border-radius:99px;
+  text-decoration:none;transition:all .2s;
+  font-family:'DM Sans',sans-serif;
+  box-shadow:0 4px 14px rgba(26,95,168,0.3);
+}
+.nav-cta:hover{background:#1450a0;transform:translateY(-1px);}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--text);border-radius:2px;transition:all .25s;}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+.mobile-menu{
+  display:none;position:fixed;
+  top:68px;left:0;right:0;
+  background:rgba(255,255,255,0.98);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border2);
+  padding:20px 24px 24px;z-index:99;
+  flex-direction:column;gap:0;
+}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{
+  color:var(--mid);text-decoration:none;
+  font-size:16px;font-weight:400;
+  padding:14px 0;border-bottom:1px solid var(--border2);
+  transition:color .2s;
+}
+.mobile-menu a:last-child{border:none;padding-top:16px;}
+.mobile-menu .m-cta{
+  background:var(--blue);color:white;
+  text-align:center;border-radius:99px;
+  font-weight:500;font-size:14px;border:none;
+}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:0;
+  padding-top:68px;
+  position:relative;overflow:hidden;
+}
+.hero-left{
+  padding:80px 56px 80px 80px;
+  position:relative;z-index:1;
+}
+.hero-right{
+  background:linear-gradient(135deg,var(--blue) 0%,#0e4a8a 100%);
+  height:100%;min-height:calc(100vh - 68px);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  padding:60px 40px;
+}
+.hero-right::before{
+  content:'';position:absolute;
+  top:-80px;right:-80px;
+  width:300px;height:300px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.06);
+}
+.hero-right::after{
+  content:'';position:absolute;
+  bottom:-60px;left:-60px;
+  width:250px;height:250px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.04);
+}
+
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--blue-light);color:var(--blue);
+  font-size:12px;font-weight:600;
+  letter-spacing:0.1em;text-transform:uppercase;
+  padding:6px 14px;border-radius:99px;
+  margin-bottom:24px;
+  border:1px solid rgba(26,95,168,0.15);
+}
+.hero-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--blue);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+
+h1{
+  font-family:'Libre Baskerville',serif;
+  font-weight:700;
+  font-size:clamp(36px,4.5vw,58px);
+  line-height:1.1;letter-spacing:-0.5px;
+  color:var(--text);margin-bottom:16px;
+}
+h1 span{color:var(--blue);}
+.hero-p{font-size:16px;color:var(--mid);font-weight:300;line-height:1.8;max-width:440px;margin-bottom:36px;}
+
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px;}
+.btn-blue{
+  background:var(--blue);color:white;
+  font-family:'DM Sans',sans-serif;
+  font-size:14px;font-weight:500;
+  padding:13px 28px;border-radius:99px;
+  text-decoration:none;border:none;cursor:pointer;
+  box-shadow:0 4px 14px rgba(26,95,168,0.3);
+  transition:all .2s;letter-spacing:0.01em;
+}
+.btn-blue:hover{background:#1450a0;transform:translateY(-2px);}
+.btn-outline{
+  background:transparent;
+  border:1.5px solid var(--border);
+  color:var(--mid);
+  font-family:'DM Sans',sans-serif;
+  font-size:14px;font-weight:400;
+  padding:13px 28px;border-radius:99px;
+  text-decoration:none;transition:all .2s;
+}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue);}
+
+.hero-stats{display:flex;gap:32px;}
+.hstat{text-align:center;}
+.hstat-n{
+  font-family:'Libre Baskerville',serif;
+  font-size:28px;font-weight:700;
+  color:var(--blue);display:block;line-height:1;
+}
+.hstat-l{font-size:12px;color:var(--faint);margin-top:4px;font-weight:400;}
+
+/* Doctor card in hero right */
+.doc-card{
+  background:white;border-radius:24px;
+  padding:32px;width:100%;max-width:340px;
+  box-shadow:0 24px 64px rgba(0,0,0,0.2);
+  position:relative;z-index:1;
+}
+.doc-avatar{
+  width:80px;height:80px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue-light),var(--blue-mid));
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:16px;
+  border:3px solid white;
+  box-shadow:0 4px 16px rgba(26,95,168,0.2);
+  font-size:32px;
+}
+.doc-name{font-family:'Libre Baskerville',serif;font-size:20px;font-weight:700;color:var(--text);margin-bottom:4px;}
+.doc-title{font-size:13px;color:var(--blue);font-weight:500;margin-bottom:16px;}
+.doc-divider{border:none;border-top:1px solid var(--border2);margin-bottom:16px;}
+.doc-info{display:flex;flex-direction:column;gap:10px;}
+.doc-info-row{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mid);}
+.doc-info-icon{width:28px;height:28px;border-radius:8px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;}
+.avail-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:#e6f9f0;color:#0a7c4e;
+  font-size:12px;font-weight:600;
+  padding:6px 12px;border-radius:99px;
+  margin-top:14px;border:1px solid rgba(10,124,78,0.2);
+}
+.avail-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:#0a7c4e;animation:pulse 2s infinite;}
+
+/* ── WRAP ── */
+.wrap{max-width:1120px;margin:0 auto;padding:88px 56px;}
+.line{border:none;border-top:1px solid var(--border2);margin:0 56px;}
+.sec-tag{font-size:11px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--blue);margin-bottom:14px;}
+h2{
+  font-family:'Libre Baskerville',serif;
+  font-weight:700;font-size:clamp(28px,3.5vw,42px);
+  color:var(--text);letter-spacing:-0.3px;line-height:1.15;
+  margin-bottom:12px;
+}
+h2 span{color:var(--blue);}
+.sec-p{font-size:15px;color:var(--mid);font-weight:300;max-width:440px;line-height:1.8;margin-bottom:52px;}
+
+/* ── SERVICES ── */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.svc-card{
+  background:var(--bg2);
+  border:1px solid var(--border2);
+  border-radius:var(--r);padding:32px 28px;
+  transition:all .28s;
+  position:relative;overflow:hidden;
+}
+.svc-card:hover{background:white;box-shadow:var(--shadow);transform:translateY(-3px);border-color:transparent;}
+.svc-card::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--teal));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .3s;
+}
+.svc-card:hover::before{transform:scaleX(1);}
+.svc-ic{
+  width:48px;height:48px;border-radius:12px;
+  background:var(--blue-light);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;margin-bottom:18px;
+}
+.svc-card h3{font-family:'Libre Baskerville',serif;font-size:18px;font-weight:700;color:var(--text);margin-bottom:10px;}
+.svc-card p{font-size:13.5px;color:var(--mid);line-height:1.7;font-weight:300;}
+
+/* ── ABOUT ── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+.about-img{
+  background:linear-gradient(135deg,var(--blue-light) 0%,var(--bg3) 100%);
+  border-radius:24px;padding:48px;
+  display:flex;flex-direction:column;gap:16px;
+  border:1px solid var(--border2);
+}
+.qual-item{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:16px;background:white;
+  border-radius:12px;border:1px solid var(--border2);
+  transition:box-shadow .2s;
+}
+.qual-item:hover{box-shadow:var(--shadow);}
+.qual-ic{
+  width:36px;height:36px;border-radius:10px;
+  background:var(--blue);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+}
+.qual-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px;}
+.qual-sub{font-size:12.5px;color:var(--faint);font-weight:300;}
+
+.about-content h2{margin-bottom:16px;}
+.about-content p{font-size:14.5px;color:var(--mid);line-height:1.8;font-weight:300;margin-bottom:16px;}
+.about-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;}
+.atag{
+  background:var(--blue-light);color:var(--blue);
+  font-size:12.5px;font-weight:500;
+  padding:5px 14px;border-radius:99px;
+  border:1px solid rgba(26,95,168,0.15);
+}
+
+/* ── TIMING ── */
+.timing-bg{background:var(--bg2);}
+.timing-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start;}
+.timing-table{background:white;border-radius:var(--r);border:1px solid var(--border2);overflow:hidden;box-shadow:var(--shadow);}
+.timing-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:16px 24px;border-bottom:1px solid var(--border2);
+  transition:background .2s;
+}
+.timing-row:last-child{border:none;}
+.timing-row:hover{background:var(--blue-light);}
+.timing-day{font-size:14px;font-weight:500;color:var(--text);}
+.timing-time{font-size:13.5px;color:var(--blue);font-weight:500;}
+.timing-closed{font-size:13.5px;color:var(--faint);}
+.timing-head{
+  background:var(--blue);color:white;
+  padding:18px 24px;
+  display:flex;justify-content:space-between;
+  font-size:13px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;
+}
+
+.location-card{background:white;border-radius:var(--r);border:1px solid var(--border2);overflow:hidden;box-shadow:var(--shadow);}
+.map-placeholder{
+  height:180px;background:linear-gradient(135deg,var(--blue-light),var(--bg3));
+  display:flex;align-items:center;justify-content:center;
+  font-size:40px;border-bottom:1px solid var(--border2);
+}
+.loc-body{padding:20px 22px;}
+.loc-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;}
+.loc-icon{font-size:16px;margin-top:2px;flex-shrink:0;}
+.loc-text{font-size:13.5px;color:var(--mid);line-height:1.6;}
+.loc-text strong{color:var(--text);font-weight:600;display:block;margin-bottom:2px;}
+
+/* ── APPOINTMENT FORM ── */
+.appt-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+.appt-info h2{margin-bottom:16px;}
+.appt-info p{font-size:14.5px;color:var(--mid);line-height:1.8;font-weight:300;margin-bottom:28px;}
+.contact-cards{display:flex;flex-direction:column;gap:12px;}
+.cc{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 16px;background:var(--bg2);
+  border-radius:12px;border:1px solid var(--border2);
+  text-decoration:none;transition:all .2s;
+}
+.cc:hover{background:var(--blue-light);border-color:rgba(26,95,168,0.2);}
+.cc-icon{width:38px;height:38px;border-radius:10px;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.cc-label{font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--faint);}
+.cc-val{font-size:14px;font-weight:500;color:var(--text);}
+
+.form-card{background:white;border:1px solid var(--border2);border-radius:20px;padding:36px;box-shadow:var(--shadow);}
+.form-title{font-family:'Libre Baskerville',serif;font-size:22px;font-weight:700;color:var(--text);margin-bottom:4px;}
+.form-sub{font-size:13.5px;color:var(--faint);margin-bottom:26px;font-weight:300;}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+@media(max-width:520px){.f2{grid-template-columns:1fr;}}
+.fg{margin-bottom:14px;}
+.fl{display:block;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--faint);margin-bottom:7px;}
+.fi,.fta,.fsel{
+  width:100%;background:var(--bg2);
+  border:1px solid var(--border);border-radius:var(--rs);
+  padding:11px 14px;color:var(--text);
+  font-family:'DM Sans',sans-serif;font-size:14px;font-weight:300;
+  outline:none;transition:border-color .2s;-webkit-appearance:none;
+}
+.fi:focus,.fta:focus,.fsel:focus{border-color:var(--blue);background:white;}
+.fta{resize:vertical;min-height:88px;}
+.fbtn{
+  width:100%;background:var(--blue);color:white;
+  font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;
+  padding:13px;border:none;border-radius:99px;cursor:pointer;
+  letter-spacing:0.02em;margin-top:4px;
+  box-shadow:0 4px 14px rgba(26,95,168,0.3);
+  transition:all .2s;
+}
+.fbtn:hover{background:#1450a0;transform:translateY(-1px);}
+.fok{display:none;margin-top:12px;padding:12px;background:#e6f9f0;border:1px solid rgba(10,124,78,0.25);border-radius:var(--rs);text-align:center;font-size:13px;color:#0a7c4e;}
+.ferr{display:none;margin-top:12px;padding:12px;background:#fff0f0;border:1px solid #fcc;border-radius:var(--rs);text-align:center;font-size:13px;color:#c0392b;}
+
+/* ── WHATSAPP FAB ── */
+.wa-fab{
+  position:fixed;bottom:28px;right:28px;z-index:999;
+  display:flex;align-items:center;gap:10px;
+  background:white;border:1px solid var(--border);
+  border-radius:99px;padding:11px 20px 11px 12px;
+  text-decoration:none;
+  box-shadow:0 4px 24px rgba(0,0,0,0.10);
+  transition:box-shadow .25s,transform .25s;
+}
+.wa-fab:hover{box-shadow:0 8px 32px rgba(0,0,0,0.14);transform:translateY(-2px);}
+.wa-icon{width:32px;height:32px;flex-shrink:0;}
+.wa-label{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;color:var(--text);white-space:nowrap;}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--text);color:rgba(255,255,255,0.7);
+  padding:48px 56px 36px;
+}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:48px;margin-bottom:40px;}
+.footer-brand{}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.footer-logo-icon{width:32px;height:32px;border-radius:8px;background:var(--blue);display:flex;align-items:center;justify-content:center;}
+.footer-logo-text{font-family:'Libre Baskerville',serif;font-size:16px;font-weight:700;color:white;}
+.footer-brand p{font-size:13px;line-height:1.7;max-width:240px;}
+.footer-col h4{font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:14px;}
+.footer-col a{display:block;font-size:13.5px;color:rgba(255,255,255,0.6);text-decoration:none;margin-bottom:8px;transition:color .2s;}
+.footer-col a:hover{color:white;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.footer-bottom p{font-size:12.5px;}
+.demo-badge{
+  background:rgba(26,95,168,0.4);color:rgba(255,255,255,0.8);
+  font-size:11px;font-weight:600;letter-spacing:0.1em;
+  padding:4px 12px;border-radius:99px;
+  border:1px solid rgba(26,95,168,0.5);
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  nav{padding:0 20px;}
+  .nav-links{display:none;}
+  #navCta{display:none;}
+  .hamburger{display:flex;}
+  .hero{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .hero-left{padding:60px 20px 60px;}
+  .wrap{padding:64px 20px;}
+  .line{margin:0 20px;}
+  .services-grid{grid-template-columns:1fr 1fr;}
+  .about-grid{grid-template-columns:1fr;}
+  .timing-grid{grid-template-columns:1fr;}
+  .appt-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr;}
+  footer{padding:40px 20px 28px;}
+}
+@media(max-width:600px){
+  .services-grid{grid-template-columns:1fr;}
+  .hero-stats{gap:20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+    </div>
+    <span class="logo-text">Dr. <span>Aryan</span> Sharma</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#timing">Timing</a></li>
+    <li><a href="#appointment">Contact</a></li>
+  </ul>
+  <a href="#appointment" class="nav-cta" id="navCta">Book Appointment</a>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="closeMenu()">Services</a>
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#timing" onclick="closeMenu()">Timing</a>
+  <a href="#appointment" onclick="closeMenu()">Contact</a>
+  <a href="#appointment" class="m-cta" onclick="closeMenu()">Book Appointment</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Available Today</div>
+    <h1>Your Health,<br>Our <span>Priority.</span></h1>
+    <p class="hero-p">Compassionate, evidence-based medical care for you and your family. Trusted by thousands of patients across Rampurhat for over 15 years.</p>
+    <div class="hero-btns">
+      <a href="#appointment" class="btn-blue">Book Appointment</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><span class="hstat-n">5,000+</span><div class="hstat-l">Patients Treated</div></div>
+      <div class="hstat"><span class="hstat-n">15+</span><div class="hstat-l">Years Experience</div></div>
+      <div class="hstat"><span class="hstat-n">4.9★</span><div class="hstat-l">Patient Rating</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="doc-card">
+      <div class="doc-avatar">👨‍⚕️</div>
+      <div class="doc-name">Dr. Aryan Sharma</div>
+      <div class="doc-title">MBBS, MD — General Physician</div>
+      <hr class="doc-divider">
+      <div class="doc-info">
+        <div class="doc-info-row"><div class="doc-info-icon">🏥</div>Sharma Medical Centre, Rampurhat</div>
+        <div class="doc-info-row"><div class="doc-info-icon">📅</div>Mon – Sat: 9am – 1pm, 5pm – 8pm</div>
+        <div class="doc-info-row"><div class="doc-info-icon">🎓</div>MBBS — Medical College, Kolkata</div>
+        <div class="doc-info-row"><div class="doc-info-icon">💉</div>15+ Years of Clinical Experience</div>
+      </div>
+      <div class="avail-badge">Available for consultation today</div>
+    </div>
+  </div>
+</div>
+
+<hr class="line">
+
+<!-- SERVICES -->
+<div class="wrap" id="services">
+  <p class="sec-tag">What We Treat</p>
+  <h2>Comprehensive <span>Medical Care</span></h2>
+  <p class="sec-p">Expert treatment for a wide range of conditions with personalised care for every patient.</p>
+  <div class="services-grid">
+    <div class="svc-card reveal">
+      <div class="svc-ic">🩺</div>
+      <h3>General Consultation</h3>
+      <p>Thorough diagnosis and treatment for fever, infections, body pain, weakness, and all common illnesses.</p>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-ic">❤️</div>
+      <h3>Chronic Disease Management</h3>
+      <p>Long-term care and monitoring for diabetes, hypertension, thyroid disorders, and heart conditions.</p>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-ic">🫁</div>
+      <h3>Respiratory Care</h3>
+      <p>Diagnosis and management of asthma, bronchitis, allergies, and other respiratory conditions.</p>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-ic">🧪</div>
+      <h3>Preventive Health Checks</h3>
+      <p>Full body check-ups, blood tests, ECG, and routine health screenings for all age groups.</p>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-ic">👶</div>
+      <h3>Paediatric Care</h3>
+      <p>Expert care for children — vaccinations, growth monitoring, fever, infections, and nutritional advice.</p>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-ic">🏠</div>
+      <h3>Home Visit</h3>
+      <p>Doctor visits at your home for elderly, bedridden, or critically ill patients on request.</p>
+    </div>
+  </div>
+</div>
+
+<hr class="line">
+
+<!-- ABOUT -->
+<div class="wrap" id="about">
+  <div class="about-grid">
+    <div class="about-img reveal">
+      <div class="qual-item">
+        <div class="qual-ic">🎓</div>
+        <div>
+          <div class="qual-title">MBBS — Medical College Kolkata</div>
+          <div class="qual-sub">Bachelor of Medicine & Surgery · 2008</div>
+        </div>
+      </div>
+      <div class="qual-item">
+        <div class="qual-ic">🏆</div>
+        <div>
+          <div class="qual-title">MD — General Medicine</div>
+          <div class="qual-sub">Post Graduate Degree · AIIMS Delhi · 2012</div>
+        </div>
+      </div>
+      <div class="qual-item">
+        <div class="qual-ic">🏥</div>
+        <div>
+          <div class="qual-title">15+ Years Clinical Practice</div>
+          <div class="qual-sub">Serving Rampurhat & surrounding areas</div>
+        </div>
+      </div>
+      <div class="qual-item">
+        <div class="qual-ic">🌟</div>
+        <div>
+          <div class="qual-title">5,000+ Patients Treated</div>
+          <div class="qual-sub">Trusted by families across Birbhum district</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-content reveal">
+      <p class="sec-tag">About the Doctor</p>
+      <h2>Trusted Care,<br><span>Personal Attention.</span></h2>
+      <p>Dr. Aryan Sharma is a highly experienced General Physician with over 15 years of practice in Rampurhat, West Bengal. He completed his MBBS from Medical College Kolkata and his MD in General Medicine from AIIMS Delhi.</p>
+      <p>He is known for his patient-first approach — taking time to understand each patient's condition thoroughly before recommending treatment. His clinic is equipped with modern diagnostic tools to ensure accurate and timely diagnosis.</p>
+      <p>Dr. Sharma treats patients of all ages and is available for both clinic visits and home calls for patients who are unable to travel.</p>
+      <div class="about-tags">
+        <span class="atag">Diabetes Care</span>
+        <span class="atag">Hypertension</span>
+        <span class="atag">Fever & Infections</span>
+        <span class="atag">Child Health</span>
+        <span class="atag">Preventive Medicine</span>
+        <span class="atag">Home Visits</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="line">
+
+<!-- TIMING -->
+<div class="timing-bg">
+  <div class="wrap" id="timing">
+    <div class="timing-grid">
+      <div>
+        <p class="sec-tag">Clinic Hours</p>
+        <h2>When to <span>Visit Us</span></h2>
+        <p class="sec-p" style="margin-bottom:28px">Walk-ins welcome during clinic hours. Appointments recommended to avoid waiting.</p>
+        <div class="timing-table reveal">
+          <div class="timing-head"><span>Day</span><span>Timing</span></div>
+          <div class="timing-row"><span class="timing-day">Monday</span><span class="timing-time">9:00 AM – 1:00 PM · 5:00 PM – 8:00 PM</span></div>
+          <div class="timing-row"><span class="timing-day">Tuesday</span><span class="timing-time">9:00 AM – 1:00 PM · 5:00 PM – 8:00 PM</span></div>
+          <div class="timing-row"><span class="timing-day">Wednesday</span><span class="timing-time">9:00 AM – 1:00 PM · 5:00 PM – 8:00 PM</span></div>
+          <div class="timing-row"><span class="timing-day">Thursday</span><span class="timing-time">9:00 AM – 1:00 PM · 5:00 PM – 8:00 PM</span></div>
+          <div class="timing-row"><span class="timing-day">Friday</span><span class="timing-time">9:00 AM – 1:00 PM · 5:00 PM – 8:00 PM</span></div>
+          <div class="timing-row"><span class="timing-day">Saturday</span><span class="timing-time">9:00 AM – 2:00 PM</span></div>
+          <div class="timing-row"><span class="timing-day">Sunday</span><span class="timing-closed">Closed</span></div>
+        </div>
+      </div>
+      <div>
+        <p class="sec-tag" style="margin-bottom:14px">Location</p>
+        <div class="location-card reveal">
+          <div class="map-placeholder">📍</div>
+          <div class="loc-body">
+            <div class="loc-row"><span class="loc-icon">🏥</span><div class="loc-text"><strong>Sharma Medical Centre</strong>Near Bus Stand, Station Road, Rampurhat, West Bengal — 731224</div></div>
+            <div class="loc-row"><span class="loc-icon">📞</span><div class="loc-text"><strong>Phone</strong>+91 98765 43210</div></div>
+            <div class="loc-row"><span class="loc-icon">🚗</span><div class="loc-text"><strong>Directions</strong>2 minutes from Rampurhat Railway Station</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="line">
+
+<!-- APPOINTMENT -->
+<div class="wrap" id="appointment">
+  <div class="appt-grid">
+    <div class="appt-info">
+      <p class="sec-tag">Get In Touch</p>
+      <h2>Book an <span>Appointment</span></h2>
+      <p>Fill the form and we'll confirm your appointment within a few hours. For emergencies, please call directly.</p>
+      <div class="contact-cards">
+        <a href="tel:+919876543210" class="cc">
+          <div class="cc-icon">📞</div>
+          <div><div class="cc-label">Phone</div><div class="cc-val">+91 98765 43210</div></div>
+        </a>
+        <a href="https://wa.me/919876543210" class="cc" target="_blank">
+          <div class="cc-icon">💬</div>
+          <div><div class="cc-label">WhatsApp</div><div class="cc-val">Chat with us directly</div></div>
+        </a>
+        <a href="#" class="cc">
+          <div class="cc-icon">📍</div>
+          <div><div class="cc-label">Address</div><div class="cc-val">Station Road, Rampurhat, WB</div></div>
+        </a>
+      </div>
+    </div>
+    <div class="form-card reveal">
+      <div class="form-title">Book Appointment</div>
+      <p class="form-sub">We'll confirm within a few hours.</p>
+      <div class="f2">
+        <div><label class="fl">Full Name *</label><input class="fi" type="text" id="pName" placeholder="Your name" required></div>
+        <div><label class="fl">Phone *</label><input class="fi" type="tel" id="pPhone" placeholder="+91 98765 43210" required></div>
+      </div>
+      <div class="f2">
+        <div>
+          <label class="fl">Reason for Visit</label>
+          <select class="fsel" id="pReason">
+            <option>General Consultation</option>
+            <option>Fever / Cold / Infection</option>
+            <option>Diabetes / BP Check</option>
+            <option>Health Check-up</option>
+            <option>Child Health</option>
+            <option>Home Visit Request</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label class="fl">Preferred Time</label>
+          <select class="fsel" id="pTime">
+            <option>Morning (9am – 1pm)</option>
+            <option>Evening (5pm – 8pm)</option>
+            <option>Any time</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg">
+        <label class="fl">Additional Notes</label>
+        <textarea class="fta" id="pNote" placeholder="Briefly describe your symptoms or any other information…"></textarea>
+      </div>
+      <button class="fbtn" onclick="bookAppt()">Confirm Appointment →</button>
+      <div class="fok" id="apptOk">✓ Request sent! We'll confirm your appointment shortly.</div>
+      <div class="ferr" id="apptErr">Something went wrong. Please call us directly.</div>
+    </div>
+  </div>
+</div>
+
+<!-- WHATSAPP -->
+<a class="wa-fab" href="https://wa.me/919876543210?text=Hello%20Dr.%20Sharma%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">
+  <svg class="wa-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.41A9.96 9.96 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z" fill="#25D366"/>
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.472-.148-.67.15-.198.296-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="white"/>
+  </svg>
+  <span class="wa-label">WhatsApp</span>
+</a>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="footer-logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <span class="footer-logo-text">Dr. Aryan Sharma</span>
+      </div>
+      <p>Dedicated to providing compassionate, evidence-based medical care for every patient in Rampurhat and surrounding areas.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#services">General Consultation</a>
+      <a href="#services">Chronic Disease Care</a>
+      <a href="#services">Health Check-ups</a>
+      <a href="#services">Home Visits</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="tel:+919876543210">+91 98765 43210</a>
+      <a href="#timing">Mon–Sat: 9am–8pm</a>
+      <a href="#timing">Station Road, Rampurhat</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Dr. Aryan Sharma. All rights reserved.</p>
+    <span class="demo-badge">DEMO WEBSITE — Built by Yeor</span>
+  </div>
+</footer>
+
+<script>
+// mobile menu
+function toggleMenu(){
+  document.getElementById('hamburger').classList.toggle('open');
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+document.addEventListener('click',e=>{
+  const h=document.getElementById('hamburger');
+  const m=document.getElementById('mobileMenu');
+  if(m&&m.classList.contains('open')&&!m.contains(e.target)&&!h.contains(e.target)) closeMenu();
+});
+
+// scroll reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}
+  });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach((el,i)=>{
+  el.style.transitionDelay=(i%3*0.1)+'s';
+  obs.observe(el);
+});
+
+// appointment form
+function bookAppt(){
+  const name=document.getElementById('pName').value.trim();
+  const phone=document.getElementById('pPhone').value.trim();
+  const ok=document.getElementById('apptOk');
+  const err=document.getElementById('apptErr');
+  ok.style.display='none';err.style.display='none';
+  if(!name||!phone){document.getElementById(!name?'pName':'pPhone').focus();return;}
+  // WhatsApp redirect with pre-filled message
+  const reason=document.getElementById('pReason').value;
+  const time=document.getElementById('pTime').value;
+  const note=document.getElementById('pNote').value;
+  const msg=encodeURIComponent(`Hello Dr. Sharma, I would like to book an appointment.\n\nName: ${name}\nPhone: ${phone}\nReason: ${reason}\nPreferred Time: ${time}${note?'\nNotes: '+note:''}`);
+  ok.style.display='block';
+  setTimeout(()=>{ window.open('https://wa.me/919876543210?text='+msg,'_blank'); },800);
+}
+</script>
+</body>
+</html>
